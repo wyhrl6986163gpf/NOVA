@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>NOVA 2.22 · 外网连接</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 16% 10%, #102c49, transparent 53%),
+        radial-gradient(ellipse at 90% 63%, #271e48, transparent 50%), #070c17;
+      min-height: 100vh;
+      color: #f5faff;
+      font:
+        15px/1.5 'Segoe UI',
+        'Microsoft YaHei',
+        sans-serif;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(92%, 840px);
+      padding: 24px 0;
+    }
+    b {
+      color: #82edff;
+      letter-spacing: 4px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 6px 0;
+    }
+    p {
+      color: #b5c5e0;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+    section {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    article {
+      border: 1px solid #99d6ff30;
+      padding: 18px 14px;
+      background: #0c1427bf;
+      flex: 1;
+      text-align: center;
+      border-radius: 24px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    img,
+    .slot {
+      width: min(92%, 282px);
+      aspect-ratio: 1;
+      display: block;
+      border-radius: 15px;
+      margin: 15px auto;
+    }
+    .slot {
+      background: #142843;
+      display: grid;
+      place-items: center;
+      color: #9ceeff;
+    }
+    .slot img {
+      width: 100%;
+      margin: 0;
+    }
+    button {
+      color: #84ebff;
+      font: inherit;
+      background: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border: 1px solid #ffffff2a;
+      border-radius: 12px;
+    }
+    button:hover {
+      background: #ffffff12;
+    }
+    summary {
+      color: #84ebff;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+    #shared button,
+    #list button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-wrap: anywhere;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+    }
+    footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 15px;
+    }
+    button span {
+      flex: none;
+      color: #eff6ff;
+    }
+    #shared span {
+      color: #f7bc9b;
+    }
+    #stop {
+      color: #ffb6bd;
+      margin-left: auto;
+    }
+    #status {
+      color: #93f7de;
+    }
+    small {
+      color: #a9bbd5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 680px) {
+      section {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <main>
+    <b>NOVA　/　2.22　·　REMOTE</b>
+    <h1>连接你的 NOVA 工作站</h1>
+    <p id="title">正在连接…</p>
+
+    <section id="cards">
+      <article>
+        <h2>01　更新安卓测试版</h2>
+        <p>用系统相机或浏览器扫描，覆盖安装</p>
+        <img id="download" alt="下载 APK" /><small>NOVA 安卓版 · 已安装可在设置内更新</small>
+      </article>
+      <article>
+        <h2>02　绑定手机</h2>
+        <p>在 NOVA 首页右上角点「扫码」</p>
+        <div class="slot">
+          <img id="qr" hidden alt="仅供本人使用的外网配对码" /><span id="message">等待连接…</span>
+        </div>
+        <small id="status"></small>
+        <div style="margin-top: 12px">
+          <button id="renew" hidden>生成绑定码</button><button id="end" hidden>解除绑定</button>
+        </div>
+      </article>
+    </section>
+    <button id="codex" hidden></button>
+    <p id="codexHint"></p>
+    <p>请保持 Windows 已登录、电脑唤醒且联网。</p>
+    <footer>
+      <small>绑定码只用一次，请勿转发。停止服务后保留绑定。</small><button id="stop">停止服务</button>
+    </footer>
+  </main>
+  <script type="module" src="/ui.js"></script>
+</html>

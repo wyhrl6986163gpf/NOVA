@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "compilerOptions": { "tsBuildInfoFile":"../../node_modules/.tmp/nova.tsbuildinfo" },
+  "include":["../../src/assistant/officeMain.tsx", "../../src/nova"]
+}
